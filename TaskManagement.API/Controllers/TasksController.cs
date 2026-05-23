@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TaskManagement.Application.Common.Wrappers;
 using TaskManagement.Application.DTOs.Tasks;
 using TaskManagement.Application.Interfaces;
 
@@ -18,31 +19,27 @@ namespace TaskManagement.API.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> GetByProject(Guid projectId)
+        public async Task<GeneralResponse<List<TaskDto>>> GetByProject(Guid projectId)
         {
-            var result = await _taskService.GetByProjectIdAsync(projectId);
-            return Ok(result);
+            return await _taskService.GetByProjectIdAsync(projectId);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateTaskDto dto)
+        public async Task<GeneralResponse<TaskDto>> Create([FromBody] CreateTaskDto dto)
         {
-            var result = await _taskService.CreateAsync(dto);
-            return Ok(result);
+            return await _taskService.CreateAsync(dto);
         }
 
         [HttpPut("UpdateStatus")]
-        public async Task<IActionResult> UpdateStatus([FromBody] UpdateTaskStatusDto dto)
+        public async Task<GeneralResponse<TaskDto>> UpdateStatus([FromBody] UpdateTaskStatusDto dto)
         {
-            var result = await _taskService.UpdateStatusAsync(dto);
-            return Ok(result);
+            return await _taskService.UpdateStatusAsync(dto);
         }
 
         [HttpDelete("DeleteTask")]
-        public async Task<IActionResult> Delete(Guid taskId)
+        public async Task<GeneralResponse<string>> Delete(Guid taskId)
         {
-            await _taskService.DeleteAsync(taskId);
-            return NoContent();
+            return await _taskService.DeleteAsync(taskId);
         }
 
     }

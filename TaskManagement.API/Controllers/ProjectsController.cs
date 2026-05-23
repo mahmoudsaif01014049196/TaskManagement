@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TaskManagement.Application.Common.Wrappers;
 using TaskManagement.Application.DTOs.Projects;
 using TaskManagement.Application.Interfaces;
 
@@ -18,39 +19,33 @@ namespace TaskManagement.API.Controllers
 
 
         [HttpGet("GetAllProjects")]
-        public async Task<IActionResult> GetAllProjects()
+        public async Task<GeneralResponse<List<ProjectDto>>> GetAllProjects()
         {
-            var result = await _projectService.GetAllAsync();
-            return Ok(result);
+            return await _projectService.GetAllAsync();
         }
 
         [HttpGet("GetProjectById")]
-        public async Task<IActionResult> GetById(Guid id)
+        public async Task<GeneralResponse<ProjectDto>> GetById(Guid id)
         {
-            var result = await _projectService.GetByIdAsync(id);
-            if (result == null) return NotFound();
-            return Ok(result);
+            return await _projectService.GetByIdAsync(id);
         }
 
         [HttpPost("CreateProject")]
-        public async Task<IActionResult> Create([FromBody] CreateProjectDto dto)
+        public async Task<GeneralResponse<ProjectDto>> Create([FromBody] CreateProjectDto dto)
         {
-            var result = await _projectService.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+            return await _projectService.CreateAsync(dto);
         }
 
         [HttpPut("UpdateProject")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] UpdateProjectDto dto)
+        public async Task<GeneralResponse<ProjectDto>> Update(Guid id, [FromBody] UpdateProjectDto dto)
         {
-            var result = await _projectService.UpdateAsync(id, dto);
-            return Ok(result);
+            return await _projectService.UpdateAsync(id, dto);
         }
 
         [HttpDelete("DeleteProject")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<GeneralResponse<string>> Delete(Guid id)
         {
-            await _projectService.DeleteAsync(id);
-            return NoContent();
+            return await _projectService.DeleteAsync(id);
         }
 
     }
